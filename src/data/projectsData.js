@@ -460,7 +460,7 @@ export const projectsData = {
         plateau: {
           titre: 'Sur le plateau',
           photos: Array.from({ length: 9 }, (_, i) => `/images/trauma-resonance-plateau/trauma-plateau-${i + 1}.jpg`),
-          entieres: [2, 3], // portraits : non recadrés à l'agrandissement
+          // pas d'« entieres » : les versions portrait étaient d'autres photos que celles de la grille (Théo, 2026-12-02)
         },
         description: 'Court-métrage tourné à Paris, en partie dans un décor d\'hôpital reconstitué.',
         specs: {
@@ -875,7 +875,7 @@ export const projectsData = {
         plateau: {
           titre: 'Sur le plateau',
           credit: 'Théo Sury',
-          photos: ['/images/pub-vs-ia/plateau-2.jpg'],
+          photos: ['/images/pub-vs-ia/plateau-2.jpg', '/images/pub-vs-ia/plateau-3.jpg'], // plateau-3 : derrière la caméra (ajoutée à la demande de Théo, 2026-12-02)
         },
         thumbnail: '/images/pub-vs-ia-thumb.jpg',
         couvertureTuile: true,

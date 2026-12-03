@@ -1376,15 +1376,18 @@ export const projectsData = {
         thumbnail: '/images/verite-studio-thumb-film.jpg', // image du film (2e post de Léo Salomé) ; ancienne vignette gardée : verite-studio-thumb.jpg
         boucles: [1, 2, 3, 4, 5, 6].map((n) => `/videos/boucles/verite-studio-${n}`), // extraits publiés par Léo Salomé (chef-op) sur Instagram, plans sans dialogue
         boucleRatio: '1900 / 992',
-        diaporama: [1, 4, 7, 10].map((n) => `/images/verite-studio-plateau/verite-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
+        diaporama: [1, 4, 7, 10].map((n) => `/images/verite-studio-astrid/verite-astrid-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true,
         status: 'En parcours festival',
         images: ['/images/verite_studio.jpg'], // photo de tournage (clap)
-        // Photos de tournage tirées de la bibliothèque Photos (export de Théo), redressées et cadrées pour la grille
+        // Photos de plateau d'Astrid Joos-Deligne (album Lightroom partagé, choix de Théo le 3 déc 2026), étalonnage d'origine.
+        // Les anciennes photos au téléphone de Théo restent dans /images/verite-studio-plateau/.
         plateau: {
           titre: 'Sur le plateau',
-          photos: Array.from({ length: 10 }, (_, i) => `/images/verite-studio-plateau/verite-plateau-${i + 1}.jpg`),
-          entieres: [5, 6, 9], // portraits : non recadrés à l'agrandissement
+          lien: 'https://www.instagram.com/astrid.jd/',
+          lienTexte: 'Son Instagram',
+          credit: 'Astrid Joos-Deligne',
+          photos: Array.from({ length: 10 }, (_, i) => `/images/verite-studio-astrid/verite-astrid-${i + 1}.jpg`),
         },
         // Synopsis d'après la page de financement participatif (Proarti)
         description: 'Film de La Fémis écrit et réalisé par Khadija Sy. Une mère et son fils tombent, sans le savoir, dans le piège de YouTubeurs. Quand la caméra cachée est dévoilée sur les réseaux, c\'est leur relation qui vacille.',

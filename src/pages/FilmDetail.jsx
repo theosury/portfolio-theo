@@ -601,7 +601,7 @@ const PhotosPlateau = ({ plateau, titre }) => {
           {credit && <>Photos : {credit}</>}
           {credit && lien && '\u2003'}
           {lien && (
-            <a href={lien} target="_blank" rel="noopener noreferrer">Voir le post Instagram →</a>
+            <a href={lien} target="_blank" rel="noopener noreferrer">{plateau.lienTexte || 'Voir le post Instagram'} →</a>
           )}
         </p>
       )}

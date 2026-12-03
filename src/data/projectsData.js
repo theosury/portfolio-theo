@@ -1380,7 +1380,7 @@ export const projectsData = {
         couvertureTuile: true,
         status: 'En parcours festival',
         photoEnTete: '/images/verite-studio-astrid/verite-astrid-banniere-2.jpg', // bannière : les deux comédiens dans le décor éclairé (photo d'Astrid Joos-Deligne)
-        images: ['/images/verite_studio.jpg'], // photo de tournage (clap)
+        images: [], // photo du clap retirée (Théo, 3 déc 2026) : fichier gardé, /images/verite_studio.jpg
         // Photos de plateau d'Astrid Joos-Deligne (album Lightroom partagé, choix de Théo le 3 déc 2026), étalonnage d'origine.
         // Les anciennes photos au téléphone de Théo restent dans /images/verite-studio-plateau/.
         plateau: {
@@ -1388,7 +1388,7 @@ export const projectsData = {
           lien: 'https://www.instagram.com/astrid.jd/',
           lienTexte: 'Son Instagram',
           credit: 'Astrid Joos-Deligne',
-          photos: Array.from({ length: 10 }, (_, i) => `/images/verite-studio-astrid/verite-astrid-${i + 1}.jpg`),
+          photos: Array.from({ length: 16 }, (_, i) => `/images/verite-studio-astrid/verite-astrid-${i + 1}.jpg`),
         },
         // Synopsis d'après la page de financement participatif (Proarti)
         description: 'Film de La Fémis écrit et réalisé par Khadija Sy. Une mère et son fils tombent, sans le savoir, dans le piège de YouTubeurs. Quand la caméra cachée est dévoilée sur les réseaux, c\'est leur relation qui vacille.',

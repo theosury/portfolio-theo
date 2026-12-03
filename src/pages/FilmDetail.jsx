@@ -324,7 +324,7 @@ const FilmDetail = () => {
                   </div>
                 )}
               </>
-            ) : hasImages && project.photoEnTete ? (
+            ) : project.photoEnTete ? (
               // Images du film trop petites pour la pleine largeur (captures Instagram) :
               // une photo de plateau en tête, les images du film en grille sous le texte
               <div className="film-detail__no-media">

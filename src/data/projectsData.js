@@ -1388,7 +1388,7 @@ export const projectsData = {
           lien: 'https://www.instagram.com/astrid.jd/',
           lienTexte: 'Son Instagram',
           credit: 'Astrid Joos-Deligne',
-          photos: Array.from({ length: 22 }, (_, i) => `/images/verite-studio-astrid/verite-astrid-${i + 1}.jpg`),
+          photos: Array.from({ length: 20 }, (_, i) => `/images/verite-studio-astrid/verite-astrid-${i + 1}.jpg`),
           entieres: [3, 9], // portraits : non recadrés à l'agrandissement
         },
         // Synopsis d'après la page de financement participatif (Proarti)

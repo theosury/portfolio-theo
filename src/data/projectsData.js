@@ -77,6 +77,7 @@ export const ordreManuel = [
 // Indépendant du champ « status » : un film peut être en post-production
 // et rester en grille principale (ou l'inverse).
 export const projetsSecondaires = [
+  'batman',              // régisseur (Théo, 3 déc 2026 : dans les autres tournages)
   'quand-son-souffle',   // 2e assistant caméra : sorti de la grille pour garder un nombre pair
   'nothing-personal',
   'moutarderie-fallot-vr',
@@ -616,6 +617,36 @@ export const projectsData = {
           tournage: 'Mars 2026',
           lieu: 'Usine désaffectée à Sequedin, tunnel et aérodrome de Merville',
           particularite: 'Fumigènes et pyrotechnie, lumière sur batteries Instagrid, sans groupe électrogène',
+        }
+      },
+      {
+        id: 'batman',
+        boucles: [1, 2, 3, 4, 5, 6, 7].map((n) => `/videos/boucles/batman-${n}`), // extraits muets du clip officiel (YouTube 4K)
+        boucleRatio: '3564 / 2160', // 16 mm, image pleine
+        title: 'Batman',
+        artiste: 'Steve Ibrahim',
+        year: '2026',
+        month: 'Novembre 2026',
+        jour: 16,
+        role: 'Régisseur',
+        youtubeId: 'A5kQ7PufyQ0',
+        // Crédits d'après le post du chef-op (Instagram, 3 déc 2026) ; noms donnés seulement en pseudo laissés de côté
+        realisatrice: 'Lara Chochon',
+        production: 'Pelican Paris',
+        assistProd: 'Lucas Dos Santos & Clémence Badene',
+        chefOp: 'Matteo Bonaddio',
+        electros: 'Idriss Cammas',
+        regisseur: 'Théo Sury',
+        thumbnail: '/images/batman-thumb.jpg',
+        images: [],
+        description: 'Clip de Steve Ibrahim réalisé par Lara Chochon, tourné en 16 mm.',
+        specs: {
+          format: 'Clip',
+          duree: '3min48',
+          jours: '2 jours',
+          tournage: 'Novembre 2026',
+          lieu: 'Ivry-sur-Seine (2e jour)',
+          camera: '16 mm, Kodak Vision3 200T 7213 et 500T 7219',
         }
       },
       {

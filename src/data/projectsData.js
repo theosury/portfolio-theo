@@ -1405,7 +1405,7 @@ export const projectsData = {
         maquillage: 'Arya Bardin',
         photo: 'Astrid Joos-Deligne',
         thumbnail: '/images/verite-studio-thumb-film.jpg', // image du film (2e post de Léo Salomé) ; ancienne vignette gardée : verite-studio-thumb.jpg
-        boucles: [1, 2, 3, 4, 5, 6].map((n) => `/videos/boucles/verite-studio-${n}`), // extraits publiés par Léo Salomé (chef-op) sur Instagram, plans sans dialogue
+        boucles: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `/videos/boucles/verite-studio-${n}`), // extraits publiés par Léo Salomé (chef-op) sur Instagram, plans sans dialogue
         boucleRatio: '1900 / 992',
         diaporama: [1, 4, 7, 10].map((n) => `/images/verite-studio-astrid/verite-astrid-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true,

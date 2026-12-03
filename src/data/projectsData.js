@@ -1379,6 +1379,7 @@ export const projectsData = {
         diaporama: [1, 4, 7, 10].map((n) => `/images/verite-studio-astrid/verite-astrid-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true,
         status: 'En parcours festival',
+        photoEnTete: '/images/verite-studio-astrid/verite-astrid-banniere.jpg', // bannière : le décor et sa lumière (photo d'Astrid Joos-Deligne)
         images: ['/images/verite_studio.jpg'], // photo de tournage (clap)
         // Photos de plateau d'Astrid Joos-Deligne (album Lightroom partagé, choix de Théo le 3 déc 2026), étalonnage d'origine.
         // Les anciennes photos au téléphone de Théo restent dans /images/verite-studio-plateau/.

@@ -82,7 +82,7 @@ export const projetsSecondaires = [
   'trauma-resonance',
   'lettre-a-lille',
   'undetoi',
-  'verite-studio',        // pas encore d'extraits
+  'verite-studio',
   'gadfly',              // stagiaire ; terminé en septembre 2025 (FilmFreeway), pas encore diffusé
   'une-couronne',        // auxiliaire de régie, ESEC 2022 (extraits sur sa fiche)
   'bbc',
@@ -1371,6 +1371,8 @@ export const projectsData = {
         maquillage: 'Arya Bardin',
         photo: 'Astrid Joos-Deligne',
         thumbnail: '/images/verite-studio-thumb.jpg',
+        boucles: [1, 2, 3, 4, 5, 6].map((n) => `/videos/boucles/verite-studio-${n}`), // extraits publiés par Léo Salomé (chef-op) sur Instagram, plans sans dialogue
+        boucleRatio: '1900 / 992',
         diaporama: [1, 4, 7, 10].map((n) => `/images/verite-studio-plateau/verite-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true,
         status: 'En parcours festival',

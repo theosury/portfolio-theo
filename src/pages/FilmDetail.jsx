@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { projectsData, projetsSecondaires } from '../data/projectsData';
+import { projectsData, projetsSecondaires, enCours } from '../data/projectsData';
 import './FilmDetail.css';
 
 // Même ordre que sur l'accueil : films terminés, en cours, puis autres tournages
 const estSecondaire = (film) => projetsSecondaires.includes(film.id);
 const ORDRE_FILMS = [
-  ...projectsData.films.filter((f) => !estSecondaire(f) && !f.status),
-  ...projectsData.films.filter((f) => !estSecondaire(f) && f.status),
+  ...projectsData.films.filter((f) => !estSecondaire(f) && !enCours(f)),
+  ...projectsData.films.filter((f) => !estSecondaire(f) && enCours(f)),
   ...projectsData.films.filter(estSecondaire),
 ];
 

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { projectsData, projetsSecondaires } from '../data/projectsData';
+import { projectsData, projetsSecondaires, enCours } from '../data/projectsData';
 import Defile from '../components/Defile/Defile';
 import './Films.css';
 
@@ -52,7 +52,7 @@ const Films = ({ dansAccueil = false }) => {
   if (bento) {
     // Pas de vignette figée : seuls les films avec extraits ou photos de plateau en fondu
     const anime = (f) => Boolean(f.boucles || f.boucle || f.diaporama);
-    const principaux = [...filmsPrincipaux.filter((f) => !f.status), ...filmsPrincipaux.filter((f) => f.status)].filter(anime);
+    const principaux = [...filmsPrincipaux.filter((f) => !enCours(f)), ...filmsPrincipaux.filter(enCours)].filter(anime);
     const secondaires = filmsSecondaires.filter(anime);
     const tous = [...principaux, ...secondaires];
     const parId = Object.fromEntries(tous.map((f) => [f.id, f]));
@@ -87,16 +87,16 @@ const Films = ({ dansAccueil = false }) => {
         <h1 className="page-title-unified">Films</h1>
       </header>
       {/* Films terminés, dans l'ordre choisi (les plus forts d'abord), puis ceux en cours */}
-      <Defile films={filmsPrincipaux.filter((f) => !f.status)} onOuvrir={handleProjectClick} />
+      <Defile films={filmsPrincipaux.filter((f) => !enCours(f))} onOuvrir={handleProjectClick} />
 
-      {filmsPrincipaux.some((f) => f.status) && (
+      {filmsPrincipaux.some(enCours) && (
         <>
           <header className="page-header-unified films-sous-titre">
             <h2 className="page-title-unified">En cours</h2>
             <p className="page-intro">En post-production.</p>
           </header>
           {/* Par trois : des photos de tournage, moins de place que les vrais films (Théo, 22 nov 2026) */}
-          <Defile films={filmsPrincipaux.filter((f) => f.status)} onOuvrir={handleProjectClick} parRang={3} />
+          <Defile films={filmsPrincipaux.filter(enCours)} onOuvrir={handleProjectClick} parRang={3} />
         </>
       )}
 

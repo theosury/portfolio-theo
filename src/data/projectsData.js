@@ -43,6 +43,9 @@ const sortProjectsByDate = (projects) => {
 // Un film absent de cette liste vient après, classé par date : penser à
 // ajouter ici les nouveaux projets pour maîtriser leur position.
 // Laisser le tableau vide pour revenir au tri par date sur l'ensemble.
+// Film en post-production : section « En cours ». Un film en festival compte comme terminé.
+export const enCours = (film) => /post-prod/i.test(film.status || '');
+
 export const ordreManuel = [
   // Ordre « portfolio » : les images les plus fortes et les plus moody d'abord,
   // image ou lumière (les films à beaux effets de lumière comptent même en électro)
@@ -53,11 +56,11 @@ export const ordreManuel = [
   'casse-cest-casse',    // électro : cheval sous la pluie, colombe dans la fumée
   'the-right-choice',    // chef électro, plus petit projet : tunnel, pyrotechnie
   'insipide',            // réalisation
+  'verite-studio',       // électro, Fémis, en festival : remonté avec ses extraits (Théo, 3 déc 2026)
   'casse-noisette',      // chef-op, film en ligne : remonté (Théo, 22 nov 2026)
   'armanaque',           // chef-op, extraits en HD : remonté (Théo, 22 nov 2026)
   'darwin-experience',   // ex-Expériences : making-of
   'revolte',             // chef électro, film en ligne : remonté (Théo, 22 nov 2026)
-  'gate66',              // sorti en juillet 2026
   'tecnomat',            // pub TV (dans « autres tournages »)
   // En post-production (section « En cours »)
   'super-vespapa',       // chef-op d'abord
@@ -82,7 +85,7 @@ export const projetsSecondaires = [
   'trauma-resonance',
   'lettre-a-lille',
   'undetoi',
-  'verite-studio',
+  'gate66',              // 1er assistant caméra B : laisse sa place à Vérité Studio (Théo, 3 déc 2026)
   'gadfly',              // stagiaire ; terminé en septembre 2025 (FilmFreeway), pas encore diffusé
   'une-couronne',        // auxiliaire de régie, ESEC 2022 (extraits sur sa fiche)
   'bbc',

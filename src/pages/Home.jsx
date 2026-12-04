@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero/Hero';
 import Films from './Films';
 import Experiences from './Experiences';
-import Photos from '../components/Photos/Photos';
 import Contact from '../components/Contact/Contact';
 import { aboutData } from '../data/projectsData';
 import './Home.css';
@@ -17,12 +16,25 @@ export const allerA = (section) => {
   window.scrollTo({ top: haut, behavior: 'smooth' });
 };
 
-const Home = () => {
+// Accueil par lequel le visiteur est arrivé (/, /electro…) : le logo, le menu et les
+// retours y ramènent, pas toujours à / (Théo, 2026-12-04)
+export const PAGES_ACCUEIL = ['/', '/electro'];
+export const pageAccueil = () => {
+  try { return sessionStorage.getItem('accueil') || '/'; } catch { return '/'; }
+};
+
+// Pages par poste : nom, poste et contact en tête, puis les films
+// apercu : essai de l'accueil au même format (Théo, 2026-12-04), présentation après les films
+const TITRES = { electro: 'Électricien de prise de vue', apercu: 'Chef-opérateur & électricien' };
+
+const Home = ({ poste }) => {
+  const titre = TITRES[poste];
   const location = useLocation();
+  try { sessionStorage.setItem('accueil', location.pathname); } catch { /* stockage indisponible */ }
 
   useEffect(() => {
-    document.title = 'Théo Sury | Chef-opérateur & Électricien (Lille/Paris)';
-  }, []);
+    document.title = titre ? `Théo Sury | ${titre} (Lille/Paris)` : 'Théo Sury | Chef-opérateur & Électricien (Lille/Paris)';
+  }, [titre]);
 
   // Arrivée depuis une autre page ou une ancienne adresse : on descend à la section
   useEffect(() => {
@@ -56,20 +68,37 @@ const Home = () => {
 
   return (
     <div className="home">
-      <Hero />
+      {/* Version électro : ni hero ni présentation, on arrive sur les films (Théo, 2026-12-04) */}
+      {!titre && <Hero />}
 
-      {intro}
+      {!titre && intro}
+      {/* Nom, poste et contact en tête, comme le site de Ludovic Pollet (Théo, 2026-12-04) */}
+      {titre && (
+        <header className="home-nom">
+          <div>
+            <h1 className="home-nom__nom">Théo Sury</h1>
+            <p className="home-nom__poste">{titre}</p>
+            {/* Accroche reprise du texte de présentation, qui reste plus bas (Théo, 2026-12-04) */}
+            {poste === 'apercu' && <p className="home-nom__accroche">Fiction, publicité, clip et captation.</p>}
+          </div>
+          <p className="home-nom__contact">
+            <span>Lille & Paris</span>
+            {aboutData.contact.phone && (
+              <a href={`tel:${aboutData.contact.phone.replace(/\s/g, '')}`}>{aboutData.contact.phone}</a>
+            )}
+            {aboutData.contact.email && <a href={`mailto:${aboutData.contact.email}`}>{aboutData.contact.email}</a>}
+          </p>
+        </header>
+      )}
 
       <section id="films" className="home-section">
-        <Films dansAccueil />
+        <Films dansAccueil poste={poste} />
       </section>
+
+      {poste === 'apercu' && intro}
 
       <section id="experiences" className="home-section">
         <Experiences dansAccueil />
-      </section>
-
-      <section id="photos" className="home-section">
-        <Photos />
       </section>
 
       <section id="contact" className="home-section">

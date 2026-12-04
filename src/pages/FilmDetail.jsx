@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { projectsData, projetsSecondaires, enCours } from '../data/projectsData';
+import { pageAccueil } from './Home';
 import './FilmDetail.css';
 
 // Même ordre que sur l'accueil : films terminés, en cours, puis autres tournages
@@ -17,7 +18,7 @@ const retourAccueil = (navigate) => {
   let page = '/';
   try {
     y = sessionStorage.getItem('retourAccueil');
-    page = sessionStorage.getItem('retourPage') || '/';
+    page = sessionStorage.getItem('retourPage') || pageAccueil();
   } catch { /* stockage indisponible */ }
   navigate(page, { state: y !== null ? { retourY: Number(y) } : { section: 'films' } });
 };
@@ -42,7 +43,7 @@ const FilmDetail = () => {
   // Si projet introuvable, rediriger vers /films
   useEffect(() => {
     if (!project) {
-      navigate('/', { state: { section: 'films' } });
+      navigate(pageAccueil(), { state: { section: 'films' } });
     }
   }, [project, navigate]);
 
@@ -418,7 +419,7 @@ const FilmDetail = () => {
               {/* Photos de plateau (grille, ouverture en grand au clic) */}
               {project.plateau && (
                 <div className="film-detail__extraits">
-                  <h3>{project.plateau.titre}</h3>
+                  {project.plateau.titre && <h3>{project.plateau.titre}</h3>}
                   <PhotosPlateau key={project.id} plateau={project.plateau} titre={project.title} />
                 </div>
               )}

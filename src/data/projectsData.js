@@ -456,7 +456,7 @@ export const projectsData = {
         regisseur: 'Jonathan Francillette',
         assistRegie: 'Emilien Rouillard & Thomas Raoult',
         thumbnail: '/images/trauma-resonance-thumb.jpg', // le décor d'hôpital dans la fumée
-        diaporama: [1, 4, 7, 2].map((n) => `/images/trauma-resonance-plateau/trauma-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
+        diaporama: [4, 1, 5, 7].map((n) => `/images/trauma-resonance-plateau/trauma-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true,
         status: 'En post-production',
         images: [],
@@ -464,7 +464,8 @@ export const projectsData = {
         plateau: {
           titre: 'Sur le plateau',
           photos: Array.from({ length: 9 }, (_, i) => `/images/trauma-resonance-plateau/trauma-plateau-${i + 1}.jpg`),
-          // pas d'« entieres » : les versions portrait étaient d'autres photos que celles de la grille (Théo, 2026-12-02)
+          // Sélection refaite le 2026-12-04 (« la meilleure sélection possible », Théo) : rue, studio enfumé, caméra ; photo bleue retirée
+          entieres: [3],
         },
         description: 'Court-métrage tourné à Paris, en partie dans un décor d\'hôpital reconstitué.',
         specs: {
@@ -671,6 +672,7 @@ export const projectsData = {
         assistantCam: 'Théo Sury',
         thumbnail: '/images/lettre-a-lille-thumb.jpg',
         couvertureTuile: true,
+        vignetteSansZoom: true, // une seule photo : image fixe, sans le lent zoom (Théo, 2026-12-04)
         // Seule photo du tournage : la caméra à la table France 3 du dîner-spectacle au Casino Barrière
         plateau: {
           titre: 'Sur le plateau',
@@ -918,6 +920,10 @@ export const projectsData = {
           photos: ['/images/pub-vs-ia/plateau-2.jpg', '/images/pub-vs-ia/plateau-3.jpg'], // plateau-3 : derrière la caméra (ajoutée à la demande de Théo, 2026-12-02)
         },
         thumbnail: '/images/pub-vs-ia-thumb.jpg',
+        // Tuile : images du film en fondu, sans zoom (le lent zoom faisait bizarre, Théo, 2026-12-04)
+        diaporama: [1, 2, 3, 5].map((n) => `/images/pub-vs-ia/film-${n}.jpg`),
+        diaporamaRatio: '16 / 9',
+        diaporamaFixe: true,
         couvertureTuile: true,
         description: 'Lors d\'une cérémonie de mariage, le témoin du marié se révèle être un collier chatbot IA. Pour tous les invités, la situation semble parfaitement normale. Seul le prêtre semble troublé. Au moment de la signature des témoins, le « témoin » se retrouve évidemment dans l\'incapacité de signer…\n\nImages du film : L\'Autre Rive Productions. Actuellement en festivals.',
         specs: {
@@ -946,13 +952,25 @@ export const projectsData = {
         assistantReal: 'Guillaume Bosteau',
         script: 'Julia Nogueira',
         electros: 'Simon Clarisse, Diego Galuteau, Clothilde Barbier, Julie Puel, Théo Frachon, Arthur Flavini, Théo Sury & Jade Sinturet-Cuinier (prélight)',
-        thumbnail: '/images/marcus-thumb.jpg',
-        diaporama: [1, 4, 7, 2].map((n) => `/images/marcus-plateau/marcus-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
+        thumbnail: '/images/marcus-thumb.jpg', // grill et tubes, image de la vidéo marcus-2, choisie par Théo (2026-12-04)
+        diaporama: [8, 1, 4, 7].map((n) => `/images/marcus-plateau/marcus-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true, // image en fond de sa tuile dans « Voir les autres projets »
         // Photos de prélight (13 au 15 octobre 2026), redressées et cadrées pour la grille
-        plateau: {
+        // 8 à 13 : photos de Théo (15 et 16 octobre : extérieur nuit, boîte à lumière, décors), ajoutées le 2026-12-04.
+        // Ordre : une pleine largeur (16:9) puis deux côte à côte ; les portraits s'agrandissent en entier.
+        // Vidéos iPhone de Théo (borniols, grill, extérieur nuit), HDR passées en SDR puis étalonnées comme les photos (Théo, 2026-12-04)
+        extraits: {
           titre: 'Sur le plateau',
-          photos: Array.from({ length: 7 }, (_, i) => `/images/marcus-plateau/marcus-plateau-${i + 1}.jpg`),
+          ratio: '3 / 2',
+          videos: [1, 2, 3].map((n) => `/videos/plateau/marcus-${n}`),
+        },
+        plateau: {
+          titre: '',
+          // Pas de crédit tant que l'auteur des photos du prélight (1 à 7) n'est pas confirmé
+          // Étalonnage franc (rouges et jaunes désaturés, ombres froides, vignette) : « n'hésite pas à y aller franchement » (Théo, 2026-12-04)
+          // 11 (plafond rouge) et 12 (doublon du 1) retirés : trop de rouge (Théo, 2026-12-04)
+          photos: [8, 9, 10, 1, 13, 3, 4, 5, 6, 7].map((n) => `/images/marcus-plateau/marcus-plateau-${n}.jpg`),
+          entieres: [2, 3, 5],
         },
         status: 'En post-production',
         images: [],
@@ -1523,7 +1541,9 @@ export const projectsData = {
         status: 'En post-production',
         plateau: {
           titre: 'Sur le plateau',
-          photos: Array.from({ length: 6 }, (_, i) => `/images/jugement-dernier-plateau/jugement-dernier-plateau-${i + 1}.jpg`),
+          // 7 à 9 : photos iPhone de Théo (nuit en forêt, décor à la croix), ajoutées le 2026-12-04
+          photos: Array.from({ length: 9 }, (_, i) => `/images/jugement-dernier-plateau/jugement-dernier-plateau-${i + 1}.jpg`),
+          entieres: [9],
         },
         images: [],
         specs: {

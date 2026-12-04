@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { aboutData } from '../data/projectsData';
+import { pageAccueil } from './Home';
 import './PagesSimples.css';
 
 // Titre de l'onglet le temps de la page, puis retour au titre du site
@@ -61,7 +62,7 @@ export const MentionsLegales = () => {
           Si vous m'écrivez, votre message sert uniquement à vous répondre.
         </p>
 
-        <Link to="/" className="page-simple__retour">Retour à l'accueil</Link>
+        <Link to={pageAccueil()} className="page-simple__retour">Retour à l'accueil</Link>
       </div>
     </section>
   );
@@ -76,7 +77,7 @@ export const Introuvable = () => {
       <div className="container page-simple__contenu">
         <h1 className="page-simple__titre">Page introuvable</h1>
         <p>Cette adresse ne mène nulle part. Le film que vous cherchez a peut-être changé de nom.</p>
-        <Link to="/" state={{ section: 'films' }} className="page-simple__retour">Voir les films</Link>
+        <Link to={pageAccueil()} state={{ section: 'films' }} className="page-simple__retour">Voir les films</Link>
       </div>
     </section>
   );

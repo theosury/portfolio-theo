@@ -8,6 +8,7 @@ import './styles/global.css';
 
 const Home = lazy(() => import('./pages/Home'));
 const FilmDetail = lazy(() => import('./pages/FilmDetail'));
+const Photos = lazy(() => import('./components/Photos/Photos'));
 const MentionsLegales = lazy(() => import('./pages/PagesSimples').then((m) => ({ default: m.MentionsLegales })));
 const Introuvable = lazy(() => import('./pages/PagesSimples').then((m) => ({ default: m.Introuvable })));
 
@@ -37,12 +38,18 @@ function AppContent() {
           <Suspense fallback={null}>
             <PageTransition location={location}>
               <Routes location={location}>
-                <Route path="/" element={<Home />} />
+                {/* Accueil au format /electro, validé par Théo le 2026-12-04 (essai fait sur /apercu) ; l'ancien accueil reste <Home /> */}
+                <Route path="/" element={<Home poste="apercu" />} />
+                {/* Version électro, pour les chefs électro et les prods (Théo, 2026-12-04) */}
+                <Route path="/electro" element={<Home poste="electro" />} />
+                <Route path="/apercu" element={<Navigate to="/" replace />} />
                 <Route path="/films/:slug" element={<FilmDetail />} />
                 {/* Anciennes pages : tout est maintenant sur l'accueil */}
-                {['films', 'experiences', 'photos', 'contact'].map((section) => (
+                {['films', 'experiences', 'contact'].map((section) => (
                   <Route key={section} path={`/${section}`} element={<Navigate to="/" replace state={{ section }} />} />
                 ))}
+                {/* Photographie : sortie des pages d'accueil, page à part liée en bas de page (Théo, 2026-12-04) */}
+                <Route path="/photos" element={<div style={{ paddingTop: 'calc(70px + 2rem)' }}><Photos pagePleine /></div>} />
                 <Route path="/mentions-legales" element={<MentionsLegales />} />
                 <Route path="*" element={<Introuvable />} />
               </Routes>

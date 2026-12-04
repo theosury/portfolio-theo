@@ -37,6 +37,7 @@ const Footer = () => {
           </div>
           {/* Outils : pages autonomes servies depuis public/ */}
           <nav className="footer__outils" aria-label="Outils">
+            <Link to="/photos" className="footer__outil">Photos</Link>
             <a href="/calculateur/" className="footer__outil">Calculateur de rushs</a>
             <Link to="/mentions-legales" className="footer__outil">Mentions légales</Link>
           </nav>

@@ -68,6 +68,9 @@
   transform: scale(1.06);
 }
 
+/* Images en fondu sans zoom (Théo, 2026-12-04) */
+.defile__diapo--fixe, .defile__diapo--fixe.actif { transform: none; }
+
 /* Lent zoom pour les films sans extrait */
 .defile__zoom {
   animation: defile-zoom 6s ease-in-out infinite alternate;
@@ -388,3 +391,10 @@
 .bento .defile--rythme > :not([data-par-ligne="2"]) .defile__media { aspect-ratio: var(--ratio-natif, 16 / 9); }
 /* Rangées de trois (En cours) : titres plus petits */
 .defile--serre .defile__nom { font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+
+/* Autres tournages de l'accueil : par deux sur téléphone, pas un par écran (Théo, 2026-12-04) */
+@media (max-width: 700px) {
+  .films-autres--deux .defile__rang { flex-direction: row; flex-wrap: wrap; gap: 1.5rem 1rem; }
+  .films-autres--deux .defile__rang > .defile__bande { flex: 1 1 calc(50% - 0.5rem); }
+  .films-autres--deux .defile__nom { font-size: 1.05rem; }
+}

@@ -221,3 +221,5 @@
     font-size: 1.2rem;
   }
 }
+.logo { transition: opacity 0.3s ease; }
+.logo--cache { opacity: 0; pointer-events: none; }

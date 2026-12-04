@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { projectsData, projetsSecondaires, enCours } from '../data/projectsData';
 import Defile from '../components/Defile/Defile';
 import './Films.css';
@@ -29,8 +29,40 @@ const PALIERS = [
   { parLigne: 4, ids: ['tecnomat', 'mode-kids', 'pardon', 'dna', 'nikon-mamie', 'marcus', 'nothing-personal', 'moutarderie-fallot-vr', 'cache-toi-cest-mon-pere', 'trauma-resonance', 'undetoi', 'bbc', 'verite-studio', 'revolte', 'gadfly', 'male-addict'] },
 ];
 
-const Films = ({ dansAccueil = false }) => {
+// Pages par poste : /electro (Théo, 2026-12-04). Essai /chef-op retiré : Théo ne l'enverra pas.
+// Tout en grand, finis et en post-prod ensemble, pas de petites tuiles ; les autres postes plus bas.
+const APERCU = [
+  // En grand : un chef-op et un électro dès la première rangée
+  'vedette', 'ziak-feng-shui', 'vagues', 'casse-cest-casse', 'the-right-choice', 'asterix', 'jugement-dernier',
+  'tecnomat', 'aleksandra', 'super-vespapa', 'verite-studio', 'la-table-regie', 'azincourt', 'gate66',
+  'darwin-experience', 'jeanne', 'marcus', 'nothing-personal', 'bureau-du-karma', 'mode-kids',
+  // Par quatre
+  'moutarderie-fallot-vr', 'nikon-mamie', 'batman', 'undetoi', 'trauma-resonance', 'cache-toi-cest-mon-pere', 'bbc',
+  'insipide', 'revolte', 'casse-noisette', 'armanaque', 'male-addict', 'pardon', 'quand-son-souffle', 'loverdance',
+  'dna', 'gadfly', 'pub-vs-ia', 'lettre-a-lille',
+];
+
+const POSTES = {
+  // Lumière et machino : électricien, chef électro, prélight, stage électro, machiniste
+  electro: {
+    filtre: (film) => /lectr|machin/i.test(film.role || ''),
+    ordre: ['ziak-feng-shui', 'casse-cest-casse', 'the-right-choice', 'moutarderie-fallot-vr', 'mode-kids', 'tecnomat', 'bureau-du-karma', 'cache-toi-cest-mon-pere', 'undetoi'],
+    derniers: ['trauma-resonance', 'revolte'], // Trauma Résonance et Le Révolté redescendus en fin de liste (Théo, 2026-12-04)
+  },
+  // Essai d'accueil au format /electro (Théo, 2026-12-04) : tout classé par qualité du projet et des images
+  // (« armanaque descend, tecnomat remonte »). Les 20 premiers en grand, le reste dessous par quatre.
+  apercu: {
+    filtre: (film) => APERCU.indexOf(film.id) > -1 && APERCU.indexOf(film.id) < 20,
+    autres: 'autres tournages',
+    parRang: 4,
+    ordre: APERCU,
+    derniers: [],
+  },
+};
+
+const Films = ({ dansAccueil = false, poste }) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     if (!dansAccueil) document.title = 'Films | Théo Sury';
@@ -40,13 +72,51 @@ const Films = ({ dansAccueil = false }) => {
     // La croix de la fiche ramènera ici, à cet endroit de la page
     try {
       sessionStorage.setItem('retourAccueil', String(window.scrollY));
-      sessionStorage.setItem('retourPage', '/');
+      sessionStorage.setItem('retourPage', location.pathname);
     } catch { /* stockage indisponible */ }
     navigate(`/films/${project.id}`);
   };
 
-  const filmsPrincipaux = projectsData.films.filter((film) => !estSecondaire(film));
-  const filmsSecondaires = projectsData.films.filter(estSecondaire);
+  const cfg = POSTES[poste];
+  const films = cfg ? projectsData.films.filter(cfg.filtre) : projectsData.films;
+  const enGrand = cfg
+    ? () => true
+    : (film) => !estSecondaire(film);
+  const rang = (film) => {
+    if (!cfg) return 0;
+    if (cfg.derniers.includes(film.id)) return 1000 + cfg.derniers.indexOf(film.id);
+    return cfg.ordre.includes(film.id) ? cfg.ordre.indexOf(film.id) : 99 + (estSecondaire(film) ? 1 : 0);
+  };
+  const filmsPrincipaux = films.filter(enGrand).sort((x, y) => rang(x) - rang(y));
+  const filmsSecondaires = films.filter((film) => !enGrand(film));
+  // Pages par poste : les projets à d'autres postes restent, plus bas (Théo, 2026-12-04)
+  const autresPostes = cfg ? projectsData.films.filter((f) => !cfg.filtre(f)).sort((x, y) => rang(x) - rang(y)) : [];
+
+  const tuiles = (liste) => (
+            <ul className="films-tuiles">
+              {liste.map((film) => (
+                <li key={film.id}>
+                  <button
+                    type="button"
+                    className={`films-tuile${aUneCouverture(film) ? ' films-tuile--film' : ''}`}
+                    style={aUneCouverture(film) ? { '--fond-tuile': `url("${imageDeTuile(film)}")` } : undefined}
+                    onClick={() => handleProjectClick(film)}
+                  >
+                    {/* Année seule : le format surchargeait la tuile (Théo, 23 nov 2026) */}
+                    <span className="films-tuile__haut">
+                      <span className="films-tuile__annee">{film.year}</span>
+                    </span>
+                    <span className="films-tuile__titre">
+                      {film.artiste ? `${film.artiste} : ${film.title}` : film.title}
+                    </span>
+                    <span className="films-tuile__role">{film.role}</span>
+                    {aUnFilm(film) && <span className="films-tuile__voir">▶ Voir le film</span>}
+                    {!aUnFilm(film) && film.status && <span className="films-tuile__statut">{film.status}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+  );
 
   const bento = document.documentElement.classList.contains('bento');
   if (bento) {
@@ -83,13 +153,17 @@ const Films = ({ dansAccueil = false }) => {
 
   return (
     <div className="films-page">
+      {/* Pages par poste : le nom suffit, pas de titre « Films » (Théo, 2026-12-04) */}
+      {!cfg && (
       <header className="page-header-unified">
         <h1 className="page-title-unified">Films</h1>
       </header>
+      )}
       {/* Films terminés, dans l'ordre choisi (les plus forts d'abord), puis ceux en cours */}
-      <Defile films={filmsPrincipaux.filter((f) => !enCours(f))} onOuvrir={handleProjectClick} />
+      {/* Pages par poste : finis et en post-production ensemble (Théo, 2026-12-04) */}
+      <Defile films={cfg ? filmsPrincipaux : filmsPrincipaux.filter((f) => !enCours(f))} onOuvrir={handleProjectClick} sansSeul={Boolean(cfg)} rythme={poste === 'apercu' ? [2, 3] : undefined} />
 
-      {filmsPrincipaux.some(enCours) && (
+      {!cfg && filmsPrincipaux.some(enCours) && (
         <>
           <header className="page-header-unified films-sous-titre">
             <h2 className="page-title-unified">En cours</h2>
@@ -112,29 +186,15 @@ const Films = ({ dansAccueil = false }) => {
                 + {filmsSecondaires.length} autres tournages, du court-métrage à la publicité
               </p>
             </header>
-            <ul className="films-tuiles">
-              {filmsSecondaires.map((film) => (
-                <li key={film.id}>
-                  <button
-                    type="button"
-                    className={`films-tuile${aUneCouverture(film) ? ' films-tuile--film' : ''}`}
-                    style={aUneCouverture(film) ? { '--fond-tuile': `url("${imageDeTuile(film)}")` } : undefined}
-                    onClick={() => handleProjectClick(film)}
-                  >
-                    {/* Année seule : le format surchargeait la tuile (Théo, 23 nov 2026) */}
-                    <span className="films-tuile__haut">
-                      <span className="films-tuile__annee">{film.year}</span>
-                    </span>
-                    <span className="films-tuile__titre">
-                      {film.artiste ? `${film.artiste} : ${film.title}` : film.title}
-                    </span>
-                    <span className="films-tuile__role">{film.role}</span>
-                    {aUnFilm(film) && <span className="films-tuile__voir">▶ Voir le film</span>}
-                    {!aUnFilm(film) && film.status && <span className="films-tuile__statut">{film.status}</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {tuiles(filmsSecondaires)}
+          </section>
+        )}
+        {autresPostes.length > 0 && (
+          <section className={`films-autres${cfg.parRang === 4 ? ' films-autres--deux' : ''}`}>
+            <header className="films-autres__resume">
+              <p className="films-autres__compte">+ {autresPostes.length} {cfg.autres || "tournages à d'autres postes"}</p>
+            </header>
+            <Defile films={autresPostes} onOuvrir={handleProjectClick} parRang={cfg.parRang || 3} />
           </section>
         )}
       </div>

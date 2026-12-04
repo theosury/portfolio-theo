@@ -8,12 +8,16 @@ const nomBase = (f) => f.replace(/\.[^.]+$/, '');
 // Six grandes plutôt que huit petites (Théo, 23 nov 2026)
 const APERCU = 6;
 
-function Photos() {
+function Photos({ pagePleine = false }) {
   const photos = listePhotos.map((p) => `/images/photos/${p.fichier}`);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [toutes, setToutes] = useState(false);
+  const [toutes, setToutes] = useState(pagePleine);
   const visibles = toutes ? listePhotos : listePhotos.slice(0, APERCU);
+
+  useEffect(() => {
+    if (pagePleine) document.title = 'Photos | Théo Sury';
+  }, [pagePleine]);
 
   // Gestion du scroll du body via useEffect
   useEffect(() => {
@@ -91,7 +95,7 @@ function Photos() {
           ))}
         </div>
 
-        {listePhotos.length > APERCU && (
+        {!pagePleine && listePhotos.length > APERCU && (
           <div className="photos-plus">
             <button type="button" className="lien-souligne" onClick={() => setToutes(!toutes)}>
               {toutes ? 'Moins de photos' : `Toutes les photos (${listePhotos.length})`}

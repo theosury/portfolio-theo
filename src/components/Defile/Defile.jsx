@@ -4,7 +4,7 @@ import './Defile.css';
 // Grille vivante : chaque film est une carte avec son extrait en boucle.
 // Utilisé sur l'accueil (sélection) et sur la page Films (tous les films).
 // parLigne (essai grand format) : pour chaque film, le nombre de films sur sa ligne
-const Defile = ({ films, onOuvrir, parLigne, parRang = 2 }) => {
+const Defile = ({ films, onOuvrir, parLigne, parRang = 2, sansSeul = false, rythme }) => {
   if (parLigne) {
     return (
       <div className="defile defile--rythme">
@@ -18,9 +18,16 @@ const Defile = ({ films, onOuvrir, parLigne, parRang = 2 }) => {
   // prend une largeur à la mesure de son format (un film en scope n'est plus
   // tout petit à côté d'un 16:9). Un dernier film seul prend toute la largeur.
   const rangs = [];
-  for (let i = 0; i < films.length; i += parRang) rangs.push(films.slice(i, i + parRang));
+  // rythme : tailles de rangées qui se répètent (ex. [2, 3]) ; sinon parRang partout
+  for (let i = 0, k = 0; i < films.length; k++) {
+    const n = rythme ? rythme[k % rythme.length] : parRang;
+    rangs.push(films.slice(i, i + n));
+    i += n;
+  }
+  // sansSeul : un dernier film seul rejoint la rangée d'avant, au lieu de prendre toute la largeur
+  if (sansSeul && rangs.length > 1 && rangs[rangs.length - 1].length === 1) rangs[rangs.length - 2].push(...rangs.pop());
   return (
-    <div className={`defile defile--justifie${parRang > 2 ? ' defile--serre' : ''}`}>
+    <div className={`defile defile--justifie${parRang > 2 || rythme ? ' defile--serre' : ''}`}>
       {rangs.map((rang) => (
         <div key={rang[0].id} className={`defile__rang${rang.length === 1 ? ' defile__rang--seul' : ''}`}>
           {rang.map((film) => (
@@ -91,14 +98,14 @@ const BandeFilm = ({ film, parLigne, onClick }) => {
           <Extraits sources={extraits} />
         ) : film.diaporama ? (
           <>
-            <Diaporama images={film.diaporama} />
+            <Diaporama images={film.diaporama} fixe={film.diaporamaFixe} />
             {/* Essai, dernier palier : image fixe, le fondu se révèle au survol */}
             {parLigne === 4 && (
               <img className="defile__fixe" src={film.vignetteFixe || film.thumbnail} alt="" loading="lazy" />
             )}
           </>
         ) : (
-          <img className="defile__zoom" src={typeof film.couvertureTuile === 'string' ? film.couvertureTuile : film.thumbnail} alt="" loading="lazy" style={{ animationDelay: `-${(film.id.length * 1.7) % 6}s` }} />
+          <img className={film.vignetteSansZoom ? 'defile__fixe-seule' : 'defile__zoom'} src={typeof film.couvertureTuile === 'string' ? film.couvertureTuile : film.thumbnail} alt="" loading="lazy" style={{ animationDelay: `-${(film.id.length * 1.7) % 6}s` }} />
         )}
         {(typeProjet(film) || film.status) && (
           <span className="defile__type">{[typeProjet(film), parLigne && film.status].filter(Boolean).join('\u2003')}</span>
@@ -214,15 +221,25 @@ const Extraits = ({ sources }) => {
 // Quelques photos enchaînées, chacune en lent zoom. Chaque carte a son
 // propre rythme et son propre départ : les diaporamas voisins ne changent
 // pas d'image en même temps
-const Diaporama = ({ images }) => {
+const Diaporama = ({ images, fixe = false }) => {
   const [actif, setActif] = useState(() => Math.floor(Math.random() * images.length));
+  // Images déjà chargées : on ne passe qu'à l'une d'elles, sinon l'image en cours
+  // s'effaçait sur un fond noir avant que la suivante arrive (Théo, 2026-12-04)
+  const chargees = useRef(new Set());
+  const suivante = (i) => {
+    for (let k = 1; k < images.length; k++) {
+      const j = (i + k) % images.length;
+      if (chargees.current.has(j)) return j;
+    }
+    return i;
+  };
 
   useEffect(() => {
     const rythme = 2000 + Math.random() * 1200;
     let timer;
     const depart = setTimeout(() => {
-      setActif((i) => (i + 1) % images.length);
-      timer = setInterval(() => setActif((i) => (i + 1) % images.length), rythme);
+      setActif(suivante);
+      timer = setInterval(() => setActif(suivante), rythme);
     }, Math.random() * rythme);
     return () => { clearTimeout(depart); clearInterval(timer); };
   }, [images.length]);
@@ -230,7 +247,10 @@ const Diaporama = ({ images }) => {
   return images.map((src, i) => (
     <img
       key={src}
-      className={`defile__diapo${i === actif ? ' actif' : ''}`}
+      ref={(el) => { if (el?.complete && el.naturalWidth) chargees.current.add(i); }}
+      // Première image arrivée : affichée tout de suite si celle tirée au sort n'est pas encore là
+      onLoad={() => { chargees.current.add(i); setActif((a) => (chargees.current.has(a) ? a : i)); }}
+      className={`defile__diapo${fixe ? ' defile__diapo--fixe' : ''}${i === actif ? ' actif' : ''}`}
       src={src}
       alt=""
       loading="lazy"

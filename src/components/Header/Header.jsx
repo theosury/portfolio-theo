@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { allerA } from '../../pages/Home';
+import { allerA, PAGES_ACCUEIL, pageAccueil } from '../../pages/Home';
 import './Header.css';
 
 const SECTIONS = [
   { id: 'films', label: 'Films' },
   { id: 'experiences', label: 'Expériences' },
-  { id: 'photos', label: 'Photos' },
+  // Photos : page à part, lien en bas de page (Théo, 2026-12-04)
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -16,7 +16,10 @@ function Header() {
   const [active, setActive] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const surAccueil = location.pathname === '/';
+  const surAccueil = PAGES_ACCUEIL.includes(location.pathname);
+  const accueil = surAccueil ? location.pathname : pageAccueil();
+  // Pages qui affichent déjà le nom en grand : le logo n'apparaît qu'une fois la page défilée (Théo, 2026-12-04)
+  const nomEnTete = ['/', '/electro'].includes(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -53,15 +56,15 @@ function Header() {
     e.preventDefault();
     setMenuOpen(false);
     if (surAccueil) allerA(id);
-    else navigate('/', { state: { section: id } });
+    else navigate(accueil, { state: { section: id } });
   };
 
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container">
         <Link
-          to="/"
-          className="logo"
+          to={accueil}
+          className={`logo${nomEnTete && !scrolled ? ' logo--cache' : ''}`}
           onClick={(e) => { if (surAccueil) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
         >
           Théo Sury

@@ -635,7 +635,7 @@ export const projectsData = {
         production: 'Pelican Paris',
         assistProd: 'Lucas Dos Santos & Clémence Badene',
         chefOp: 'Matteo Bonaddio',
-        electros: 'Idriss Cammas',
+        electros: 'Idris Cammas',
         regisseur: 'Théo Sury',
         thumbnail: '/images/batman-thumb.jpg',
         images: [],
@@ -645,7 +645,7 @@ export const projectsData = {
           duree: '3min48',
           jours: '2 jours',
           tournage: 'Novembre 2026',
-          lieu: 'Ivry-sur-Seine (2e jour)',
+          lieu: 'Villejuif et Ivry-sur-Seine',
           camera: '16 mm, Kodak Vision3 200T 7213 et 500T 7219',
         }
       },

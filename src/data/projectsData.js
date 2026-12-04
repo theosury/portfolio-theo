@@ -1057,7 +1057,7 @@ export const projectsData = {
       },
       {
         id: 'asterix',
-        boucles: [3, 1, 2, 4, 5, 6].map((n) => `/videos/boucles/asterix-${n}`),
+        boucles: ['3b', 1, 2, 4, 5, 6].map((n) => `/videos/boucles/asterix-${n}`), // 3b : auvent à l'étalonnage révisé, nouveau nom pour passer le cache (2026-12-04)
         boucleRatio: '1200 / 676', // format des extraits (bandes noires retirées)
         title: 'Astérix',
         year: '2026',

@@ -33,7 +33,9 @@ const PALIERS = [
 // Tout en grand, finis et en post-prod ensemble, pas de petites tuiles ; les autres postes plus bas.
 const APERCU = [
   // En grand : un chef-op et un électro dès la première rangée
-  'vedette', 'ziak-feng-shui', 'vagues', 'casse-cest-casse', 'the-right-choice', 'asterix', 'jugement-dernier',
+  // Trois rangées de deux (Vedette, Feng Shui / Astérix, Vagues / Cassé, The Right Choice), puis Jugement
+  // Dernier dans une rangée de trois, moins en grand (Théo, 2026-12-04) : voir RYTHME_APERCU
+  'vedette', 'ziak-feng-shui', 'asterix', 'vagues', 'casse-cest-casse', 'the-right-choice', 'jugement-dernier',
   'tecnomat', 'aleksandra', 'super-vespapa', 'verite-studio', 'la-table-regie', 'azincourt', 'gate66',
   'darwin-experience', 'jeanne', 'marcus', 'nothing-personal', 'bureau-du-karma', 'mode-kids',
   // Par quatre
@@ -41,6 +43,9 @@ const APERCU = [
   'insipide', 'revolte', 'casse-noisette', 'armanaque', 'male-addict', 'pardon', 'quand-son-souffle', 'loverdance',
   'dna', 'gadfly', 'pub-vs-ia', 'lettre-a-lille',
 ];
+
+// Tailles des rangées des 20 premiers films de l'accueil
+const RYTHME_APERCU = [2, 2, 2, 3, 2, 3, 3, 3];
 
 const POSTES = {
   // Lumière et machino : électricien, chef électro, prélight, stage électro, machiniste
@@ -161,7 +166,7 @@ const Films = ({ dansAccueil = false, poste }) => {
       )}
       {/* Films terminés, dans l'ordre choisi (les plus forts d'abord), puis ceux en cours */}
       {/* Pages par poste : finis et en post-production ensemble (Théo, 2026-12-04) */}
-      <Defile films={cfg ? filmsPrincipaux : filmsPrincipaux.filter((f) => !enCours(f))} onOuvrir={handleProjectClick} sansSeul={Boolean(cfg)} rythme={poste === 'apercu' ? [2, 3] : undefined} />
+      <Defile films={cfg ? filmsPrincipaux : filmsPrincipaux.filter((f) => !enCours(f))} onOuvrir={handleProjectClick} sansSeul={Boolean(cfg)} rythme={poste === 'apercu' ? RYTHME_APERCU : undefined} />
 
       {!cfg && filmsPrincipaux.some(enCours) && (
         <>

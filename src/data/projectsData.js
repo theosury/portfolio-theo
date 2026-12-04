@@ -630,13 +630,17 @@ export const projectsData = {
         jour: 16,
         role: 'Régisseur',
         youtubeId: 'A5kQ7PufyQ0',
-        // Crédits d'après le post du chef-op (Instagram, 3 déc 2026) ; noms donnés seulement en pseudo laissés de côté
+        // Crédits d'après le post du chef-op (Instagram, 3 déc 2026), noms complets vérifiés sur les profils Instagram (4 déc 2026) ;
+        // sans nom de famille visible, laissés de côté : Claire (cheffe électro), Gabrielle (dir prod), Eden (chorégraphe), étalonneur @andrey_garny
         realisatrice: 'Lara Chochon',
+        premiereAssReal: 'Marguerite Ozanne',
         production: 'Pelican Paris',
         assistProd: 'Lucas Dos Santos & Clémence Badene',
         chefOp: 'Matteo Bonaddio',
         electros: 'Idris Cammas',
         regisseur: 'Théo Sury',
+        stylisme: 'Victor Pelenda',
+        monteur: 'Simon Tristant',
         thumbnail: '/images/batman-thumb.jpg',
         images: [],
         description: 'Clip de Steve Ibrahim réalisé par Lara Chochon, tourné en 16 mm.',
@@ -646,6 +650,8 @@ export const projectsData = {
           jours: '2 jours',
           tournage: 'Novembre 2026',
           lieu: 'Villejuif et Ivry-sur-Seine',
+          coproduction: 'Anis Gabsi',
+          location: 'RVZ',
           camera: '16 mm, Kodak Vision3 200T 7213 et 500T 7219',
         }
       },

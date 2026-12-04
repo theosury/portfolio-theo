@@ -719,6 +719,7 @@ const LIBELLES_EQUIPE = {
     coordProd: "Coordination de production",
     premierAssRealPrepa: "1er assistant réalisation (préparation)",
     premierAssReal: "1er assistant réalisation",
+    premiereAssReal: "1re assistante réalisation",
     secondAssReal: "2ème assistant réalisation",
     troisiemeAssistantReal: "3ème assistant réalisation",
     script: "Script",

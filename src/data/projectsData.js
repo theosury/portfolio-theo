@@ -1411,7 +1411,7 @@ export const projectsData = {
         couvertureTuile: true,
         status: 'En parcours festival',
         photoEnTete: '/images/verite-studio-astrid/verite-astrid-banniere-2.jpg', // bannière : les deux comédiens dans le décor éclairé (photo d'Astrid Joos-Deligne)
-        images: [], // photo du clap retirée (Théo, 3 déc 2026) : fichier gardé, /images/verite_studio.jpg
+        images: [], // photo du clap supprimée du site (Théo, 4 déc 2026)
         // Photos de plateau d'Astrid Joos-Deligne (album Lightroom partagé, choix de Théo le 3 déc 2026), étalonnage d'origine.
         // Les anciennes photos au téléphone de Théo restent dans /images/verite-studio-plateau/.
         plateau: {

@@ -1271,7 +1271,13 @@ export const projectsData = {
         status: 'En post-production',
         plateau: {
           titre: 'Sur le plateau',
-          photos: ['aleks-plateau-1', 'aleks-plateau-6', 'aleks-plateau-3', 'aleks-plateau-4', 'aleks-plateau-5', 'aleks-plateau-2'].map((n) => `/images/aleksandra-plateau/${n}.jpg`),
+          // Les dix premières : Emma Deporte, J2 (Drive « PHOTOS DE PLATEAU », reçu le 2026-12-05) ; puis les photos d'avant
+          photos: [
+            ...Array.from({ length: 10 }, (_, k) => `aleks-emma-${k + 1}`),
+            'aleks-plateau-1', 'aleks-plateau-6', 'aleks-plateau-3', 'aleks-plateau-4', 'aleks-plateau-5', 'aleks-plateau-2',
+          ].map((n) => `/images/aleksandra-plateau/${n}.jpg`),
+          entieres: [2, 3, 5, 6, 7, 8, 9, 10], // portraits : non recadrés à l'agrandissement
+          credit: 'Emma Deporte (les dix premières)',
         },
         images: [],
         description: 'Un T34 commandé par une jeune soldate est pris en embuscade sur le front ukrainien.',

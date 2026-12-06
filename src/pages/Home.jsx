@@ -58,7 +58,7 @@ const Home = ({ poste }) => {
         <figcaption>Sur le tournage de Super Vespapa. Photo : Arthur Cassot</figcaption>
       </figure>
       <div className="home-intro__texte">
-        <p className="home-intro__accroche">Chef-opérateur & électricien, entre Paris et Lille.</p>
+        <p className="home-intro__accroche">Chef-opérateur & électricien à Paris et Lille.</p>
         {aboutData.bio.split('\n\n').map((paragraphe, i) => (
           <p key={i}>{paragraphe}</p>
         ))}

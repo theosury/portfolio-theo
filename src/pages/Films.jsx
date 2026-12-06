@@ -37,9 +37,9 @@ const APERCU = [
   // Dernier dans une rangée de trois, moins en grand (Théo, 2026-12-04) : voir RYTHME_APERCU
   'vedette', 'ziak-feng-shui', 'asterix', 'vagues', 'casse-cest-casse', 'the-right-choice', 'jugement-dernier',
   'tecnomat', 'aleksandra', 'super-vespapa', 'verite-studio', 'la-table-regie', 'azincourt', 'gate66',
-  'darwin-experience', 'jeanne', 'marcus', 'nothing-personal', 'bureau-du-karma', 'mode-kids',
-  // Par quatre
-  'moutarderie-fallot-vr', 'nikon-mamie', 'batman', 'undetoi', 'trauma-resonance', 'cache-toi-cest-mon-pere', 'bbc',
+  'darwin-experience', 'jeanne', 'marcus', 'bureau-du-karma', 'mode-kids', 'moutarderie-fallot-vr',
+  // Par quatre (Nothing Personal sorti des 20 du haut, Théo 2026-12-06)
+  'nothing-personal', 'nikon-mamie', 'batman', 'undetoi', 'trauma-resonance', 'cache-toi-cest-mon-pere', 'bbc',
   'insipide', 'revolte', 'casse-noisette', 'armanaque', 'male-addict', 'pardon', 'quand-son-souffle', 'loverdance',
   'dna', 'gadfly', 'pub-vs-ia', 'lettre-a-lille',
 ];

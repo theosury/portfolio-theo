@@ -33,7 +33,7 @@ const Home = ({ poste }) => {
   try { sessionStorage.setItem('accueil', location.pathname); } catch { /* stockage indisponible */ }
 
   useEffect(() => {
-    document.title = titre ? `Théo Sury | ${titre} (Lille/Paris)` : 'Théo Sury | Chef-opérateur & Électricien (Lille/Paris)';
+    document.title = titre ? `Théo Sury | ${titre} (Paris/Lille)` : 'Théo Sury | Chef-opérateur & Électricien (Paris/Lille)';
   }, [titre]);
 
   // Arrivée depuis une autre page ou une ancienne adresse : on descend à la section
@@ -58,7 +58,7 @@ const Home = ({ poste }) => {
         <figcaption>Sur le tournage de Super Vespapa. Photo : Arthur Cassot</figcaption>
       </figure>
       <div className="home-intro__texte">
-        <p className="home-intro__accroche">Chef-opérateur & électricien, entre Lille et Paris.</p>
+        <p className="home-intro__accroche">Chef-opérateur & électricien, entre Paris et Lille.</p>
         {aboutData.bio.split('\n\n').map((paragraphe, i) => (
           <p key={i}>{paragraphe}</p>
         ))}
@@ -82,7 +82,7 @@ const Home = ({ poste }) => {
             {poste === 'apercu' && <p className="home-nom__accroche">Fiction, publicité, clip et captation.</p>}
           </div>
           <p className="home-nom__contact">
-            <span>Lille & Paris</span>
+            <span>Paris & Lille</span>
             {aboutData.contact.phone && (
               <a href={`tel:${aboutData.contact.phone.replace(/\s/g, '')}`}>{aboutData.contact.phone}</a>
             )}

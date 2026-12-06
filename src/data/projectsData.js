@@ -2169,9 +2169,9 @@ export const aboutData = {
   title: 'Théo Sury',
   subtitle: 'Chef-opérateur & Électricien',
   specialization: 'Fiction, clips, publicité & concerts',
-  location: 'Lille / Paris',
+  location: 'Paris / Lille',
 
-  bio: `Basé à Lille, je travaille beaucoup à Paris, en fiction, en publicité, en clip et en captation. Ce qui m'anime avant tout, c'est la lumière.
+  bio: `Je travaille à Paris et dans les Hauts-de-France, en fiction, en publicité, en clip et en captation. Ce qui m'anime avant tout, c'est la lumière.
 
 Aujourd'hui électricien et chef-opérateur, je connais le plateau de l'intérieur : j'ai été régisseur, puis troisième assistant caméra sur une série quotidienne, et je sais la place de chacun dans une équipe. J'interviens aussi sur des concerts et des festivals.
 
@@ -2188,7 +2188,7 @@ Disponible en tant qu'électricien ou chef électricien, et à l'écoute de tout
 
   // Infos utiles à un employeur qui cherche un renfort
   pratique: [
-    'Basé à Lille, mobile sur Paris et les Hauts-de-France',
+    'Paris et Lille',
     'Permis B, véhiculé'
   ],
 

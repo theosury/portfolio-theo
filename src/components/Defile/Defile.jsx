@@ -202,6 +202,8 @@ const Extraits = ({ sources }) => {
             preload={visible && proche ? 'auto' : 'none'}
             muted
             playsInline
+            disablePictureInPicture
+            disableRemotePlayback
             loop={sources.length === 1}
             onTimeUpdate={i === actif ? surTemps : undefined}
             onEnded={i === actif ? suivant : undefined}

@@ -48,6 +48,14 @@
   transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
 }
 
+/* Boucles muettes : jamais de commandes natives (Safari iOS les affiche au toucher) ;
+   le toucher passe à travers la vidéo, vers le lien de la fiche. */
+.defile__media video { pointer-events: none; }
+.defile__media video::-webkit-media-controls,
+.defile__media video::-webkit-media-controls-panel,
+.defile__media video::-webkit-media-controls-overlay-play-button,
+.defile__media video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+
 .defile__bande:focus-visible .defile__media video {
   transform: scale(1.04);
 }

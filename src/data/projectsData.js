@@ -541,7 +541,6 @@ export const projectsData = {
         plateau: {
           titre: 'Sur le plateau',
           photos: Array.from({ length: 10 }, (_, i) => `/images/bye-bye-tango-plateau/bbt-plateau-${i + 1}.jpg`),
-          entieres: [2, 3, 5, 6, 8, 9], // portraits : non recadrés à l'agrandissement
         },
         producteur: 'Télio Valencia & Pierre Verquin',
         premiereAssReal: 'Louise Lougrada',

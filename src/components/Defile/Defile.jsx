@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Defile.css';
+import { sansCommandes } from '../sansCommandes';
 
 // Grille vivante : chaque film est une carte avec son extrait en boucle.
 // Utilisé sur l'accueil (sélection) et sur la page Films (tous les films).
@@ -217,7 +218,8 @@ const Extraits = ({ sources, repli }) => {
         return (
           <video
             key={src}
-            ref={(el) => { videos.current[i] = el; }}
+            ref={(el) => { videos.current[i] = el; if (el) el.controls = false; }}
+            {...sansCommandes}
             className={i === actif ? 'actif' : ''}
             poster={i === 0 ? `${src}.jpg` : undefined}
             preload={visible && proche ? 'auto' : 'none'}

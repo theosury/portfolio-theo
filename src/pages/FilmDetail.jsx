@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { sansCommandes } from '../components/sansCommandes';
 import { useParams, useNavigate } from 'react-router-dom';
 import { projectsData, projetsSecondaires, enCours } from '../data/projectsData';
 import { pageAccueil } from './Home';
@@ -534,7 +535,7 @@ const YouTubePlayer = ({ videoId, title, boucle }) => {
   return (
     <button type="button" className="film-detail__video film-detail__video--attente" onClick={() => setLance(true)}>
       {boucle ? (
-        <video poster={`${boucle}.jpg`} autoPlay muted loop playsInline>
+        <video poster={`${boucle}.jpg`} autoPlay muted loop playsInline {...sansCommandes}>
           <source src={`${boucle}.mp4`} type="video/mp4" />
         </video>
       ) : (
@@ -639,7 +640,7 @@ const ExtraitVideo = ({ src }) => {
   }, []);
 
   return (
-    <video ref={ref} poster={`${src}.jpg`} preload="none" muted loop playsInline>
+    <video ref={ref} poster={`${src}.jpg`} preload="none" muted loop playsInline {...sansCommandes}>
       <source src={`${src}.mp4`} type="video/mp4" />
     </video>
   );

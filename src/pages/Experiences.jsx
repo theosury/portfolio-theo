@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { sansCommandes } from '../components/sansCommandes';
 import { projectsData } from '../data/projectsData';
 import './Experiences.css';
 
@@ -123,7 +124,7 @@ const Boucle = ({ src }) => {
     return () => observer.disconnect();
   }, []);
   return (
-    <video ref={ref} poster={`${src}.jpg`} preload="none" muted loop playsInline>
+    <video ref={ref} poster={`${src}.jpg`} preload="none" muted loop playsInline {...sansCommandes}>
       <source src={`${src}.mp4`} type="video/mp4" />
     </video>
   );

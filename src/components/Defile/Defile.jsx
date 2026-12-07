@@ -95,7 +95,7 @@ const BandeFilm = ({ film, parLigne, onClick }) => {
     >
       <div className="defile__media">
         {extraits ? (
-          <Extraits sources={extraits} />
+          <Extraits sources={extraits} repli={film.thumbnail} />
         ) : film.diaporama ? (
           <>
             <Diaporama images={film.diaporama} fixe={film.diaporamaFixe} />
@@ -134,12 +134,15 @@ const BandeFilm = ({ film, parLigne, onClick }) => {
 // Coupe franche entre les plans (pas de fondu), juste avant la fin du plan actif
 const FONDU = 0.05;
 
-const Extraits = ({ sources }) => {
+const Extraits = ({ sources, repli }) => {
   const conteneur = useRef(null);
   const videos = useRef([]);
   const [actif, setActif] = useState(0);
   const [visible, setVisible] = useState(false);
   const [ongletActif, setOngletActif] = useState(!document.hidden);
+  // Lecture auto refusée ou bloquée (iPhone en économie d'énergie, Firefox iOS…) :
+  // iOS affiche alors ses commandes sur la vidéo ; on montre l'image fixe à la place
+  const [bloque, setBloque] = useState(false);
 
   // Ne joue que si la carte est à moitié à l'écran (sous la barre de menu) :
   // les cartes qui débordent en haut ou en bas restent en pause, moins de
@@ -168,12 +171,22 @@ const Extraits = ({ sources }) => {
     videos.current.forEach((video, i) => {
       if (!video) return;
       if (i === actif && joue) {
-        video.play().catch(() => {});
+        video.play().catch((e) => { if (e.name === 'NotAllowedError') setBloque(true); });
       } else {
         video.pause();
       }
     });
   }, [actif, joue]);
+
+  // Visible depuis 4 s et toujours à 0 : la vidéo ne démarre pas
+  useEffect(() => {
+    if (!joue || bloque) return;
+    const t = setTimeout(() => {
+      const v = videos.current[actif];
+      if (v && v.currentTime === 0) setBloque(true);
+    }, 4000);
+    return () => clearTimeout(t);
+  }, [joue, actif, bloque]);
 
   const suivant = () => {
     if (sources.length < 2) return;
@@ -188,6 +201,14 @@ const Extraits = ({ sources }) => {
     const v = e.currentTarget;
     if (v.duration && v.duration - v.currentTime <= FONDU) suivant();
   };
+
+  if (bloque) {
+    return (
+      <div className="defile__extraits" style={{ position: 'absolute', inset: 0 }}>
+        <img src={`${sources[0]}.jpg`} alt="" onError={(e) => { if (repli && !e.currentTarget.src.endsWith(repli)) e.currentTarget.src = repli; }} />
+      </div>
+    );
+  }
 
   return (
     <div ref={conteneur} className="defile__extraits" style={{ position: 'absolute', inset: 0 }}>

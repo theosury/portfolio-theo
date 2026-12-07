@@ -741,6 +741,7 @@ const LIBELLES_EQUIPE = {
     chefElectro: "Chef électricien",
     cheffeElectro: "Cheffe électricienne",
     chefElectroRenfort: "Chef électricien renfort",
+    bestGirl: "Best girl",
     electros: "Électriciens",
     chefMachino: "Chef machiniste",
     cheffeMachino: "Cheffe machiniste",

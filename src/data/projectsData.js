@@ -63,6 +63,7 @@ export const ordreManuel = [
   'revolte',             // chef électro, film en ligne : remonté (Théo, 22 nov 2026)
   'tecnomat',            // pub TV (dans « autres tournages »)
   // En post-production (section « En cours »)
+  'bye-bye-tango',       // chef-op, tournage du 26 nov au 5 déc 2026
   'super-vespapa',       // chef-op d'abord
   'jugement-dernier',
   'aleksandra',
@@ -524,6 +525,54 @@ export const projectsData = {
           tournage: 'Novembre 2025',
           lieu: 'Grand Plateau du 14, Marquette-lez-Lille',
         }
+      },
+      {
+        id: 'bye-bye-tango',
+        diaporama: ['/images/bye-bye-tango-plateau/bbt-bar.jpg', ...[4, 7, 10].map((n) => `/images/bye-bye-tango-plateau/bbt-plateau-${n}.jpg`)], // photos de plateau de Théo (pas d'images du film) ; le bar en miniature seulement, pas dans la galerie (Théo 2026-12-07)
+        diaporamaRatio: '4 / 3',
+        title: 'Bye Bye Tango',
+        year: '2026',
+        month: 'Décembre 2026',
+        role: 'Chef-opérateur',
+        realisateur: 'Pierre Verquin',
+        scenariste: 'Pierre Verquin',
+        production: 'La Colombe Production',
+        // Photos de plateau prises par Théo (tournage du 26 novembre au 5 décembre 2026)
+        plateau: {
+          titre: 'Sur le plateau',
+          photos: Array.from({ length: 10 }, (_, i) => `/images/bye-bye-tango-plateau/bbt-plateau-${i + 1}.jpg`),
+          entieres: [2, 3, 5, 6, 8, 9], // portraits : non recadrés à l'agrandissement
+        },
+        producteur: 'Télio Valencia & Pierre Verquin',
+        premiereAssReal: 'Louise Lougrada',
+        secondAssReal: 'Thibault Fromentin',
+        chefOp: 'Théo Sury',
+        assistantCam: 'Maria Trohel',
+        secondAssistantCam: 'Hugo Devroe',
+        troisiemeAssistantCam: 'Thomas Joncquel & Lucie Delattre',
+        steadicam: 'Ruben Christen & Valentin Davre',
+        chefElectro: 'Damien Pétain',
+        bestGirl: 'Lou Cassot',
+        electros: 'Nahoum Lougrada, Samuel Roelandt & Louise Sant',
+        son: 'Basile Vanesse',
+        regisseur: 'Léa Kaczmierzak',
+        thumbnail: '/images/bye-bye-tango-thumb.webp',
+        status: 'En post-production',
+        images: [],
+        description: 'Lucie et Claire, deux jeunes femmes, travaillent dans une usine de poisson à Dunkerque, où elles deviennent amies. Après le travail, elles retrouvent un groupe d\'ouvrières au Tango, le café de Rosa, figure familière de ce petit monde. Mais quand arrivent la désindustrialisation et la délocalisation, c\'est tout leur quotidien qui est menacé. Dans le travail et dans la lutte, elles découvrent la solidarité, mais aussi la fragilité de ce qu\'elles aiment.',
+        specs: {
+          format: 'Court-métrage fiction',
+          jours: '7 jours',
+          tournage: 'Novembre-décembre 2026',
+          lieu: 'Tournai (Belgique), Dunkerque et Lille',
+          camera: 'ARRI Alexa XT',
+        },
+        cast: [
+          'Ambre Lucas-Mallet (Lucie)',
+          'Margaux Moreeuw (Claire)',
+          'Julia Leblanc-Lacoste (Carole)',
+          'Mathilde Braure (Rosa)'
+        ]
       },
       {
         id: 'super-vespapa',

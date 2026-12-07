@@ -36,6 +36,7 @@ const APERCU = [
   // Trois rangées de deux (Vedette, Feng Shui / Astérix, Vagues / Cassé, The Right Choice), puis Jugement
   // Dernier dans une rangée de trois, moins en grand (Théo, 2026-12-04) : voir RYTHME_APERCU
   'vedette', 'ziak-feng-shui', 'asterix', 'vagues', 'casse-cest-casse', 'the-right-choice', 'jugement-dernier',
+  'bye-bye-tango', // chef-op, projet dont Théo est fier : dans les 20 du haut (Théo, 2026-12-07)
   'tecnomat', 'aleksandra', 'super-vespapa', 'verite-studio', 'la-table-regie', 'azincourt', 'gate66',
   'darwin-experience', 'jeanne', 'marcus', 'bureau-du-karma', 'mode-kids', 'moutarderie-fallot-vr',
   // Par quatre (Nothing Personal sorti des 20 du haut, Théo 2026-12-06)
@@ -58,7 +59,7 @@ const POSTES = {
   // (« armanaque descend, tecnomat remonte »). Les 20 premiers en grand, le reste dessous par quatre.
   apercu: {
     filtre: (film) => APERCU.indexOf(film.id) > -1 && APERCU.indexOf(film.id) < 20,
-    autres: 'autres tournages',
+    autres: false, // pas de « + 20 autres tournages » sur l'accueil (Théo, 2026-12-07)
     parRang: 4,
     ordre: APERCU,
     derniers: [],
@@ -196,9 +197,11 @@ const Films = ({ dansAccueil = false, poste }) => {
         )}
         {autresPostes.length > 0 && (
           <section className={`films-autres${cfg.parRang === 4 ? ' films-autres--deux' : ''}`}>
-            <header className="films-autres__resume">
-              <p className="films-autres__compte">+ {autresPostes.length} {cfg.autres || "tournages à d'autres postes"}</p>
-            </header>
+            {cfg.autres !== false && (
+              <header className="films-autres__resume">
+                <p className="films-autres__compte">+ {autresPostes.length} {cfg.autres || "tournages à d'autres postes"}</p>
+              </header>
+            )}
             <Defile films={autresPostes} onOuvrir={handleProjectClick} parRang={cfg.parRang || 3} />
           </section>
         )}

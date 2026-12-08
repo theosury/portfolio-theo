@@ -51,15 +51,19 @@ const Home = ({ poste }) => {
   }, [location]);
 
   // Présentation : portrait de plateau, accroche, puis la bio
+  // /electro : Théo au réglage d'un Nanlux sur Mamie, « clairement celle de gauche » (Théo, 2026-12-08)
+  const portrait = poste === 'electro'
+    ? { src: '/images/portrait-electro.jpg', alt: 'Théo Sury règle un projecteur Nanlux sur le tournage de Mamie', legende: 'Sur le tournage de Mamie. Photo : Léo-Paul Pezza' }
+    : { src: '/images/portrait-plateau.jpg', alt: 'Théo Sury au cadre sur le tournage de Super Vespapa', legende: 'Sur le tournage de Super Vespapa. Photo : Arthur Cassot' };
   const intro = (
     <section className="home-intro" id="home-intro">
       <figure className="home-intro__portrait">
-        <img src="/images/portrait-plateau.jpg" alt="Théo Sury au cadre sur le tournage de Super Vespapa" loading="lazy" />
-        <figcaption>Sur le tournage de Super Vespapa. Photo : Arthur Cassot</figcaption>
+        <img src={portrait.src} alt={portrait.alt} loading="lazy" />
+        <figcaption>{portrait.legende}</figcaption>
       </figure>
       <div className="home-intro__texte">
-        <p className="home-intro__accroche">Chef-opérateur & électricien à Paris et Lille.</p>
-        {aboutData.bio.split('\n\n').map((paragraphe, i) => (
+        <p className="home-intro__accroche">{poste === 'electro' ? aboutData.accrocheElectro : 'Chef-opérateur & électricien à Paris et Lille.'}</p>
+        {(poste === 'electro' ? aboutData.bioElectro : aboutData.bio).split('\n\n').map((paragraphe, i) => (
           <p key={i}>{paragraphe}</p>
         ))}
       </div>
@@ -95,7 +99,8 @@ const Home = ({ poste }) => {
         <Films dansAccueil poste={poste} />
       </section>
 
-      {poste === 'apercu' && intro}
+      {/* Présentation après les films ; sur /electro depuis le 2026-12-08, on arrive toujours sur les films */}
+      {(poste === 'apercu' || poste === 'electro') && intro}
 
       <section id="experiences" className="home-section">
         <Experiences dansAccueil />

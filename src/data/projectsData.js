@@ -1061,14 +1061,20 @@ export const projectsData = {
         maquillage: 'Eleonora Covalet',
         regisseur: 'Alex Birot',
         thumbnail: '/images/nikon-mamie-thumb.jpg',
-        diaporama: [1, 4, 7, 10].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
-        couvertureTuile: '/images/nikon-mamie-plateau/mamie-plateau-1.jpg', // la vignette est trop sombre sous le voile de la tuile
+        diaporama: [16, 25, 28, 19].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`), // photos de Léo-Paul en fondu (iPhone retirées, Théo 2026-12-08)
+        couvertureTuile: '/images/nikon-mamie-plateau/mamie-tuile.jpg', // la mamie qui rit au jardin (Léo-Paul, argentique), recadrée pour la tuile : regard au tiers haut, de l'air devant elle, tient en 16:9, 2.39 et 4:5 (« gère mieux le cadrage », Théo 2026-12-08)
         status: 'En post-production',
         images: [],
-        // Installations (bibliothèque) puis photos de tournage (dossier PHOTO VIVI), sans les portraits d'équipe
+        // 14 à 32 : photos de Léo-Paul Pezza (13 maquillage et 29 retirées, Théo 2026-12-08) (transfert jour 1 numérique + argentique couleur), ajout 2026-12-08.
+        // « Plus de photos de Léo-Paul, moins de photos pourries, les iPhone en bas » (Théo, 2026-12-08) :
+        // les anciennes (2 à 12) sont retirées, seules les installations 1 et 3 restent, à la fin.
+        // 14 : logo TSF visible à l'agrandissement ; vignette recentrée sur le visage, le recadrage sur le logo ne plaisait pas (Théo, 2026-12-08).
+        // Paysages aux places pleine largeur (1, 4, 7…) ; portraits recadrés en 3:2, version entière à l'agrandissement.
         plateau: {
           titre: 'Sur le plateau',
-          photos: [1, 3, 4, 5, 6, 8, 9, 10, 12].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`),
+          credit: 'Léo-Paul Pezza (sauf les deux dernières)',
+          photos: [16, 14, 15, 23, 22, 18, 19, 17, 24, 25, 26, 20, 28, 21, 27, 31, 30, 32, 1, 3].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`),
+          entieres: [2, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18],
         },
         description: 'Court-métrage pour le Nikon Film Festival, tourné en trois jours dans une maison de Corbeil-Essonnes, avec une lumière pilotée au pupitre.',
         specs: {
@@ -2224,6 +2230,16 @@ export const aboutData = {
 Aujourd'hui électricien et chef-opérateur, je connais le plateau de l'intérieur : j'ai été régisseur, puis troisième assistant caméra sur une série quotidienne, et je sais la place de chacun dans une équipe. J'interviens aussi sur des concerts et des festivals.
 
 Disponible en tant qu'électricien ou chef électricien, et à l'écoute de tout projet en tant que chef-opérateur.`,
+
+  // Version /electro : électro d'abord, chef-op parfois, ton plus parlé (« plus humain », Théo, 2026-12-08), pas de récit de parcours ni de « avant ». Ne pas répéter les films (déjà sur la page) ; le milieu reprend les mots de Théo (2026-12-08) : efficace, au service, sculpter la lumière, musique, aventures, le sourire, continuer à apprendre et donner en retour. « Très plat », puis « il faut créer un récit » : ses points liés en récit, sans fait ajouté ; puis « trop mes mots, sois critique » : chaque qualité rattachée à ce qu'elle apporte au chef. Mêmes faits que la bio, rien d'ajouté.
+  accrocheElectro: 'Électricien de prise de vue à Paris et Lille.',
+  bioElectro: `J'ai essayé plusieurs postes, et c'est la lumière qui m'a gardé : aujourd'hui je suis électro, et parfois chef-opérateur.
+
+J'aime sculpter la lumière. En électro, mon rôle est qu'elle soit prête quand on en a besoin, et que l'équipe puisse compter sur moi. Et en vrai, c'est un métier qui me fait marrer.
+
+J'ai envie de continuer à apprendre, de rendre ce qu'on m'a donné, et de vivre encore plein d'aventures en tournage.
+
+Dispo en renfort ou sur un tournage complet. N'hésite pas à m'appeler.`,
 
   skills: [
     'Direction de la photographie',

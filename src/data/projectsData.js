@@ -1061,7 +1061,7 @@ export const projectsData = {
         maquillage: 'Eleonora Covalet',
         regisseur: 'Alex Birot',
         thumbnail: '/images/nikon-mamie-plateau/mamie-cuisine-tuile.jpg', // en-tête de fiche et partage : la cuisine en argentique (Léo-Paul), la mamie qui rit avait « l'air terrifiée » en petit ; l'ancienne image du film (nikon-mamie-thumb.jpg) ne plaisait pas (Théo, 2026-12-08)
-        diaporama: [33, 34, 35, 36].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`), // la mamie qui peint (Léo-Paul), hors galerie ; pas d'inserts, ni l'accessoiriste, ni l'ass cam en rouge, ni Théo au travail (Théo 2026-12-08)
+        diaporama: [33, 37, 35, 21].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`), // varié : mamie au jardin, retouche maquillage, mamie au salon, équipe sous les projecteurs ; pas d'inserts, ni l'accessoiriste, ni l'ass cam en rouge, ni Théo au travail, ni « 4 fois la même chose » (Théo 2026-12-08)
         vignetteFixe: '/images/nikon-mamie-plateau/mamie-cuisine-tuile.jpg', // image fixe de la grille (palier à 4) : c'est elle qu'on voit, pas couvertureTuile
         couvertureTuile: '/images/nikon-mamie-plateau/mamie-cuisine-tuile.jpg', // cuisine en argentique recadrée : tient en 16:9, 2.39 et 4:5 ; retirée de la galerie pour éviter le doublon (Théo, 2026-12-08)
         status: 'En post-production',

@@ -1060,13 +1060,13 @@ export const projectsData = {
         deco: 'Louise Ferauge',
         maquillage: 'Eleonora Covalet',
         regisseur: 'Alex Birot',
-        thumbnail: '/images/nikon-mamie-plateau/mamie-tuile.jpg', // en-tête de fiche et partage : la mamie au jardin (Léo-Paul) ; l'ancienne image du film (nikon-mamie-thumb.jpg) ne plaisait pas (Théo, 2026-12-08)
+        thumbnail: '/images/nikon-mamie-plateau/mamie-cuisine-tuile.jpg', // en-tête de fiche et partage : la cuisine en argentique (Léo-Paul), la mamie qui rit avait « l'air terrifiée » en petit ; l'ancienne image du film (nikon-mamie-thumb.jpg) ne plaisait pas (Théo, 2026-12-08)
         diaporama: [16, 25, 28, 19].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`), // photos de Léo-Paul en fondu (iPhone retirées, Théo 2026-12-08)
-        vignetteFixe: '/images/nikon-mamie-plateau/mamie-tuile.jpg', // image fixe de la grille (palier à 4) : c'est elle qu'on voit, pas couvertureTuile
-        couvertureTuile: '/images/nikon-mamie-plateau/mamie-tuile.jpg', // la mamie qui rit au jardin (Léo-Paul, argentique), recadrée pour la tuile : regard au tiers haut, de l'air devant elle, tient en 16:9, 2.39 et 4:5 (« gère mieux le cadrage », Théo 2026-12-08)
+        vignetteFixe: '/images/nikon-mamie-plateau/mamie-cuisine-tuile.jpg', // image fixe de la grille (palier à 4) : c'est elle qu'on voit, pas couvertureTuile
+        couvertureTuile: '/images/nikon-mamie-plateau/mamie-cuisine-tuile.jpg', // cuisine en argentique recadrée : tient en 16:9, 2.39 et 4:5 ; retirée de la galerie pour éviter le doublon (Théo, 2026-12-08)
         status: 'En post-production',
         images: [],
-        // 14 à 32 : photos de Léo-Paul Pezza (13 maquillage et 29 retirées, Théo 2026-12-08) (transfert jour 1 numérique + argentique couleur), ajout 2026-12-08.
+        // 14 à 32 : photos de Léo-Paul Pezza (13 maquillage, 29, 17 cuisine = miniature, 30 maquilleuse à capuche retirées, Théo 2026-12-08) (transfert jour 1 numérique + argentique couleur), ajout 2026-12-08.
         // « Plus de photos de Léo-Paul, moins de photos pourries, les iPhone en bas » (Théo, 2026-12-08) :
         // les anciennes (2 à 12) sont retirées, seules les installations 1 et 3 restent, à la fin.
         // 14 : logo TSF visible à l'agrandissement ; vignette recentrée sur le visage, le recadrage sur le logo ne plaisait pas (Théo, 2026-12-08).
@@ -1074,8 +1074,8 @@ export const projectsData = {
         plateau: {
           titre: 'Sur le plateau',
           credit: 'Léo-Paul Pezza (sauf les deux dernières)',
-          photos: [16, 14, 15, 23, 22, 18, 19, 17, 24, 25, 26, 20, 28, 21, 27, 31, 30, 32, 1, 3].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`),
-          entieres: [2, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18],
+          photos: [16, 14, 15, 23, 22, 18, 19, 24, 26, 25, 20, 21, 28, 27, 32, 31, 1, 3].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`),
+          entieres: [2, 3, 5, 6, 8, 9, 11, 12, 14, 15],
         },
         description: 'Court-métrage pour le Nikon Film Festival, tourné en trois jours dans une maison de Corbeil-Essonnes, avec une lumière pilotée au pupitre.',
         specs: {

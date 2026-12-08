@@ -1062,6 +1062,7 @@ export const projectsData = {
         regisseur: 'Alex Birot',
         thumbnail: '/images/nikon-mamie-thumb.jpg',
         diaporama: [16, 25, 28, 19].map((n) => `/images/nikon-mamie-plateau/mamie-plateau-${n}.jpg`), // photos de Léo-Paul en fondu (iPhone retirées, Théo 2026-12-08)
+        vignetteFixe: '/images/nikon-mamie-plateau/mamie-tuile.jpg', // image fixe de la grille (palier à 4) : c'est elle qu'on voit, pas couvertureTuile
         couvertureTuile: '/images/nikon-mamie-plateau/mamie-tuile.jpg', // la mamie qui rit au jardin (Léo-Paul, argentique), recadrée pour la tuile : regard au tiers haut, de l'air devant elle, tient en 16:9, 2.39 et 4:5 (« gère mieux le cadrage », Théo 2026-12-08)
         status: 'En post-production',
         images: [],

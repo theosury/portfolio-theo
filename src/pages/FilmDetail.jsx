@@ -144,7 +144,7 @@ const FilmDetail = () => {
         <div className="film-detail__video">
           <video
             src={project.videoFile}
-            poster={project.thumbnail}
+            poster={project.posterVideo || project.thumbnail}
             title={project.title}
             controls
             playsInline
@@ -716,6 +716,7 @@ const LIBELLES_EQUIPE = {
     realisatrices: "Réalisation",
     scenariste: "Scénario",
     dirProd: "Direction de production",
+    directriceProd: "Direction de production",
     producteur: "Producteur",
     chargeeProd: "Chargée de production",
     coordProd: "Coordination de production",
@@ -723,11 +724,14 @@ const LIBELLES_EQUIPE = {
     premierAssReal: "1er assistant réalisation",
     premiereAssReal: "1re assistante réalisation",
     secondAssReal: "2ème assistant réalisation",
+    secondAssistantReal: "2ème assistant réalisation",
     troisiemeAssistantReal: "3ème assistant réalisation",
+    assistantReal: "Assistant réalisation",
     script: "Script",
     scripte: "Scripte",
     choregraphe: "Chorégraphe",
     chefOp: "Chef opérateur",
+    directeursPhoto: "Directeurs de la photographie",
     cheffeOp: "Cheffe opératrice",
     coChefOp: "Co-chef opérateur",
     cadreur: "Cadreur",
@@ -762,6 +766,7 @@ const LIBELLES_EQUIPE = {
     montageSon: "Montage son",
     etalonneur: "Étalonnage",
     vfx: "VFX",
+    sfxArtifices: "Effets spéciaux et artifices",
     graphisme: "Graphisme",
     generique: "Générique",
     directionArtistique: "Direction artistique",

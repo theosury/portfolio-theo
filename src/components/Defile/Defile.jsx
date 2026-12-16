@@ -139,6 +139,10 @@ const Extraits = ({ sources, repli }) => {
   const conteneur = useRef(null);
   const videos = useRef([]);
   const [actif, setActif] = useState(0);
+  // Vidéo affichée : seulement une fois qu'elle joue vraiment. Avant, le
+  // navigateur peint du noir entre l'image fixe et la première image décodée
+  // (clignotement au noir, Théo 2026-12-16). L'image fixe reste dessous.
+  const [affiche, setAffiche] = useState(null);
   const [visible, setVisible] = useState(false);
   const [ongletActif, setOngletActif] = useState(!document.hidden);
   // Lecture auto refusée ou bloquée (iPhone en économie d'énergie, Firefox iOS…) :
@@ -213,6 +217,7 @@ const Extraits = ({ sources, repli }) => {
 
   return (
     <div ref={conteneur} className="defile__extraits" style={{ position: 'absolute', inset: 0 }}>
+      <img src={`${sources[0]}.jpg`} alt="" onError={(e) => { if (repli && !e.currentTarget.src.endsWith(repli)) e.currentTarget.src = repli; }} />
       {sources.map((src, i) => {
         const proche = i === actif || i === (actif + 1) % sources.length;
         return (
@@ -230,8 +235,9 @@ const Extraits = ({ sources, repli }) => {
             loop={sources.length === 1}
             onTimeUpdate={i === actif ? surTemps : undefined}
             onEnded={i === actif ? suivant : undefined}
+            onPlaying={i === actif ? () => setAffiche(i) : undefined}
             style={{
-              opacity: i === actif ? 1 : 0,
+              opacity: i === affiche ? 1 : 0,
               transition: 'transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1)',
             }}
           >

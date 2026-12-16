@@ -36,11 +36,12 @@ const APERCU = [
   // Trois rangées de deux (Vedette, Feng Shui / Astérix, Vagues / Cassé, The Right Choice), puis Jugement
   // Dernier dans une rangée de trois, moins en grand (Théo, 2026-12-04) : voir RYTHME_APERCU
   'vedette', 'ziak-feng-shui', 'asterix', 'vagues', 'casse-cest-casse', 'the-right-choice', 'jugement-dernier',
+  'cache-toi-cest-mon-pere', // remonté avec ses extraits et la bande-annonce (Théo, 2026-12-16)
   'bye-bye-tango', // chef-op, projet dont Théo est fier : dans les 20 du haut (Théo, 2026-12-07)
   'tecnomat', 'aleksandra', 'super-vespapa', 'verite-studio', 'la-table-regie', 'azincourt', 'gate66',
   'darwin-experience', 'jeanne', 'marcus', 'bureau-du-karma', 'mode-kids', 'moutarderie-fallot-vr',
   // Par quatre (Nothing Personal sorti des 20 du haut, Théo 2026-12-06)
-  'nothing-personal', 'nikon-mamie', 'batman', 'undetoi', 'trauma-resonance', 'cache-toi-cest-mon-pere', 'bbc',
+  'nothing-personal', 'nikon-mamie', 'batman', 'undetoi', 'trauma-resonance', 'bbc',
   'insipide', 'revolte', 'casse-noisette', 'armanaque', 'male-addict', 'pardon', 'quand-son-souffle', 'loverdance',
   'dna', 'gadfly', 'pub-vs-ia', 'lettre-a-lille',
 ];
@@ -52,7 +53,7 @@ const POSTES = {
   // Lumière et machino : électricien, chef électro, prélight, stage électro, machiniste
   electro: {
     filtre: (film) => /lectr|machin/i.test(film.role || ''),
-    ordre: ['ziak-feng-shui', 'casse-cest-casse', 'the-right-choice', 'moutarderie-fallot-vr', 'mode-kids', 'tecnomat', 'bureau-du-karma', 'cache-toi-cest-mon-pere', 'undetoi'],
+    ordre: ['ziak-feng-shui', 'casse-cest-casse', 'the-right-choice', 'cache-toi-cest-mon-pere', 'moutarderie-fallot-vr', 'mode-kids', 'tecnomat', 'bureau-du-karma', 'undetoi'],
     derniers: ['trauma-resonance', 'revolte'], // Trauma Résonance et Le Révolté redescendus en fin de liste (Théo, 2026-12-04)
   },
   // Essai d'accueil au format /electro (Théo, 2026-12-04) : tout classé par qualité du projet et des images

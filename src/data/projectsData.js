@@ -356,6 +356,9 @@ export const projectsData = {
         maquillage: 'Audrey Brugnerotto',
         regisseur: 'Quentin Dissard',
         thumbnail: '/images/cache-toi-thumb.jpg',
+        videoFile: '/videos/cache-toi-bande-annonce.mp4', // bande-annonce horizontale envoyée par Lucien (2026-12-16)
+        boucles: [1, 4, 7, 11, 5, 3, 8, 9, 12].map((n) => `/videos/boucles/cache-toi-${n}`), // extraits tirés de la bande-annonce, un peu plus de resto et de père sans que ce soit que le resto, pas la chambre (Théo, 2026-12-16)
+        boucleRatio: '16 / 9',
         diaporama: [1, 4, 7, 10].map((n) => `/images/cache-toi-plateau/cache-toi-plateau-${n}.jpg`), // photos de plateau en fondu (essai grand format)
         couvertureTuile: true,
         status: 'En parcours festival',

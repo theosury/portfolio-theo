@@ -350,7 +350,7 @@ export const projectsData = {
         chefOp: 'Maxime Guérin',
         assistantCam: 'Paco Bernier & Antonin Leclere',
         chefElectro: 'Théo Sury',
-        electros: 'Clara Bodino, Mattéo Mercat, Laura Jacquet-Crétides, Sacha Bonte & Clovis Belleil',
+        electros: 'Clara Bodino, Mattéo Mercat, Laura Jacquet-Crétides & Clovis Belleil',
         son: 'Adrian Xavier',
         deco: 'Anaïs Bordessoules',
         maquillage: 'Audrey Brugnerotto',
